@@ -1,0 +1,188 @@
+{
+ "stada": [
+  {
+   "typ": "kravy",
+   "lat": 49.654523,
+   "lon": 15.77627,
+   "pocet": 20,
+   "radius": 55,
+   "pozn": "pastvina nad farmou (uživatel)"
+  },
+  {
+   "typ": "kone",
+   "lat": 49.6547,
+   "lon": 15.7756,
+   "pocet": 2,
+   "radius": 12,
+   "pozn": "u krav nad farmou (uživatel)"
+  },
+  {
+   "typ": "ovce",
+   "lat": 49.64815,
+   "lon": 15.79363,
+   "pocet": 30,
+   "radius": 40,
+   "pozn": "uživatel: odkaz mířil do lesa, nejbližší louka JV – ověřit"
+  },
+  {
+   "typ": "kravy",
+   "lat": 49.649535,
+   "lon": 15.786551,
+   "pocet": 20,
+   "radius": 55,
+   "pozn": "uživatel"
+  },
+  {
+   "typ": "kravy",
+   "lat": 49.662452,
+   "lon": 15.769565,
+   "pocet": 10,
+   "radius": 35,
+   "pozn": "uživatel"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.654026,
+   "lon": 15.770625,
+   "pocet": 2,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.653811,
+   "lon": 15.749595,
+   "pocet": 3,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.636725,
+   "lon": 15.762783,
+   "pocet": 5,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.642705,
+   "lon": 15.775443,
+   "pocet": 3,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.632033,
+   "lon": 15.7436,
+   "pocet": 4,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.635034,
+   "lon": 15.756561,
+   "pocet": 2,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.656055,
+   "lon": 15.730811,
+   "pocet": 5,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.646276,
+   "lon": 15.775913,
+   "pocet": 3,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.626954,
+   "lon": 15.758203,
+   "pocet": 5,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.644818,
+   "lon": 15.787982,
+   "pocet": 3,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.645861,
+   "lon": 15.745412,
+   "pocet": 5,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.624287,
+   "lon": 15.7641,
+   "pocet": 5,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.661431,
+   "lon": 15.778025,
+   "pocet": 3,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.63838,
+   "lon": 15.767767,
+   "pocet": 3,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "prasata",
+   "lat": 49.633073,
+   "lon": 15.732005,
+   "pocet": 4,
+   "radius": 10,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "prasata",
+   "lat": 49.649193,
+   "lon": 15.753391,
+   "pocet": 3,
+   "radius": 10,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "prasata",
+   "lat": 49.652733,
+   "lon": 15.754635,
+   "pocet": 3,
+   "radius": 10,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "prasata",
+   "lat": 49.657836,
+   "lon": 15.735858,
+   "pocet": 4,
+   "radius": 10,
+   "pozn": "ilustrační, okraj lesa"
+  }
+ ]
+}

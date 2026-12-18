@@ -2068,11 +2068,13 @@ for x, y, *_r in props['lamp']:
     lm_img[ys0:ys1, xs0:xs1] += blob[ys0 - y0:ys1 - y0, xs0 - x0:xs1 - x0]
 Image.fromarray((np.clip(lm_img, 0, 1) * 255).astype(np.uint8)).save(f'{OUT}/lightmap.png')
 
-# stáda zvířat na pastvinách (assets/upresneni.json -> stada)
+# stáda zvířat na pastvinách (assets/upresneni.json -> stada): krávy, koně, srnky, ovce, divoká prasata
 herds_out = []
 for h in UP.get('stada', UP.get('herds', [])):
     typ_raw = str(h.get('typ', h.get('type', 'cow'))).lower()
-    typ = 'horse' if any(k in typ_raw for k in ('kun', 'kone', 'horse')) else 'deer' if any(k in typ_raw for k in ('srn', 'deer')) else 'cow'
+    typ = ('horse' if any(k in typ_raw for k in ('kun', 'kone', 'horse')) else 'deer' if any(k in typ_raw for k in ('srn', 'deer'))
+           else 'sheep' if any(k in typ_raw for k in ('ovc', 'ovec', 'sheep')) else 'boar' if any(k in typ_raw for k in ('pras', 'kanec', 'boar'))
+           else 'cow')
     hx, hy = to_local(float(h['lon']), float(h['lat']))
     hr = float(h.get('radius', 30.0))
     hpt = Point(hx, hy)
