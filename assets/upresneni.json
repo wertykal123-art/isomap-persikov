@@ -489,6 +489,111 @@
    "pocet": 6,
    "a": 0,
    "pozn": "včelín u č.ev. 10"
+  },
+  {
+   "lat": 49.6524328,
+   "lon": 15.7844792,
+   "pocet": 15,
+   "a": 0,
+   "pozn": "včelín"
+  }
+ ],
+ "posedy": [
+  {
+   "lat": 49.638549,
+   "lon": 15.8465,
+   "smer": -168,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.636807,
+   "lon": 15.825434,
+   "smer": -112,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.644511,
+   "lon": 15.776332,
+   "smer": 170,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.621577,
+   "lon": 15.816211,
+   "smer": -118,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.659005,
+   "lon": 15.779102,
+   "smer": -148,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.627564,
+   "lon": 15.806183,
+   "smer": -158,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.630713,
+   "lon": 15.837057,
+   "smer": -157,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.62635,
+   "lon": 15.847919,
+   "smer": -158,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.622885,
+   "lon": 15.744941,
+   "smer": -113,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.639284,
+   "lon": 15.837496,
+   "smer": -115,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.6297,
+   "lon": 15.820625,
+   "smer": -112,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.625026,
+   "lon": 15.854192,
+   "smer": -141,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.639626,
+   "lon": 15.745036,
+   "smer": -166,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.638308,
+   "lon": 15.798068,
+   "smer": -82,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.630643,
+   "lon": 15.801647,
+   "smer": -113,
+   "pozn": "ilustrační"
+  },
+  {
+   "lat": 49.635988,
+   "lon": 15.833364,
+   "smer": -158,
+   "pozn": "ilustrační"
   }
  ]
 }

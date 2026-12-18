@@ -1398,6 +1398,20 @@ function pamModely(W, R, X) {
       bar(f, -0.29, 0.29, -0.27, 0.27, 0.95, 1.02, [0.42, 0.44, 0.46]);
     };
     [yel, blue, grn, [0.90, 0.88, 0.82], [0.86, 0.45, 0.20]].forEach((c, k) => { M['ul' + k] = ul(c); });
+    // myslivecký posed (kazatelna): čtyři nohy se vzpěrami, budka s průhledem dopředu (-t), pultová střecha, žebřík vzadu
+    const kmen = [0.42, 0.30, 0.20], prkna = [0.50, 0.38, 0.25], strecha = [0.28, 0.26, 0.25];
+    M.posed = (f) => {
+      for (const s of [-0.6, 0.6]) for (const t of [-0.6, 0.6]) post(f, s, t, 3.6, kmen, 0.13);
+      for (const z of [1.2, 2.5]) { bar(f, -0.6, 0.6, -0.65, -0.55, z, z + 0.07, kmen); bar(f, -0.6, 0.6, 0.55, 0.65, z, z + 0.07, kmen); bar(f, -0.65, -0.55, -0.6, 0.6, z, z + 0.07, kmen); bar(f, 0.55, 0.65, -0.6, 0.6, z, z + 0.07, kmen); }
+      bar(f, -0.72, 0.72, -0.72, 0.72, 3.55, 3.65, prkna);                         // podlaha
+      bar(f, -0.72, 0.72, 0.64, 0.72, 3.65, 4.75, prkna);                          // zadní stěna
+      for (const s of [-0.72, 0.64]) bar(f, s, s + 0.08, -0.72, 0.72, 3.65, 4.65, prkna);   // boky
+      bar(f, -0.72, 0.72, -0.72, -0.64, 3.65, 4.25, prkna);                        // přední parapet, nad ním průhled
+      for (const s of [-0.68, 0.68]) bar(f, s - 0.04, s + 0.04, -0.72, -0.64, 4.25, 4.6, kmen);
+      pushQuad(PL, f(-0.85, -0.9, 4.65), f(0.85, -0.9, 4.65), f(0.85, 0.85, 4.85), f(-0.85, 0.85, 4.85), strecha, SN);
+      for (const s of [-0.25, 0.25]) pushBox(PL, (a, b, z) => f(a, b + (3.6 - z) * 0.32, z), s - 0.04, s + 0.04, 0.72, 0.8, 0, 3.6, kmen, SN);
+      for (let z = 0.35; z < 3.5; z += 0.38) pushBox(PL, (a, b, zz) => f(a, b + (3.6 - z) * 0.32, zz), -0.25, 0.25, 0.73, 0.79, z, z + 0.05, kmen, SN);
+    };
     for (const [x, y, z, a, t] of scene.play || []) if (M[t]) M[t](frameAt(x, y, z, a));
     if (PL.p.length) world.add(new THREE.Mesh(geom(PL), solidMat));
   }
