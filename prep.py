@@ -2349,6 +2349,10 @@ tram_out = [zline(q) for l in TRAM for q in lines(l.intersection(AREA)) if q.len
 _tt = shapely.STRtree(TRAM) if TRAM else None
 tstop_out = [[round(r.geom.x, 1), round(r.geom.y, 1), sname(r)] for _, r in inf.iterrows() if _tt is not None and r['class'] == 'stop_position'
              and r.geom.geom_type == 'Point' and sname(r) and AREA.contains(r.geom) and len(_tt.query(r.geom.buffer(4)))]
+# stálý kouř (assets/upresneni.json "kour": [{"lat", "lon", "h" výška nad terénem}]: udírna, ohniště): kouří v každém období
+for _i, _k in enumerate(UP.get('kour', [])):
+    _x, _y = to_local(_k['lon'], _k['lat'])
+    if AREA.contains(Point(_x, _y)): chimneys.append([round(float(_x), 2), round(float(_y), 2), round(float(ground(_x, _y)) + _k.get('h', 3.0), 2), f'kour{_i}'])
 json.dump({'buildings': binfo, 'chimneys': chimneys, 'streets': street_out, 'roads': graph, 'water': water_out, 'pistes': piste_out, 'trams': tram_out, 'tstops': tstop_out,
            'decks': [{'p': deck_line(D), 'w': D[4]} for D in DECKS if D[5] != 'foot' and AREA.intersects(D[0])],
            'ground_small': [[round(float(ground(x, y)), 1) for x in np.linspace(-HALF, HALF, 81)]

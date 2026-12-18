@@ -10,6 +10,7 @@
   });
   // data čtverců (budovy, komíny, silnice, voda) se načítají až při přiblížení, viz loadVisible()
   const CH = {}, CH_ERR = {}, chimneys = [];
+  let stalyKour = false;
   const onChunk = [];
   function loadChunk(k) {
     if (CH[k]) return CH[k].ready;
@@ -17,7 +18,7 @@
       Object.assign(CH[k], d);
       for (const b of d.buildings) b.k = k;
       addBuildings(d.buildings);
-      for (const [cx, cy, cid] of d.chimneys) { const id = sid(cid); chimneys.push([cx, cy, cid.split(':')[0], id, rnd(id), rnd(id + 0.5)]); }   // klíč čtverce a náhoda jednou, ne každý snímek
+      for (const [cx, cy, cid] of d.chimneys) { const id = sid(cid), staly = cid.includes(':kour'); if (staly) stalyKour = true; chimneys.push([cx, cy, cid.split(':')[0], id, staly ? -1 : rnd(id), rnd(id + 0.5)]); }   // klíč čtverce a náhoda jednou, ne každý snímek; stálý kouř (udírna) má práh -1 = kouří vždy
       for (const f of onChunk) f(k, d);
       return CH[k];
     }, () => { delete CH[k]; CH_ERR[k] = Date.now(); return null; })   // nestáhlo se: zkusit znovu, ale ne dřív než za 30 s

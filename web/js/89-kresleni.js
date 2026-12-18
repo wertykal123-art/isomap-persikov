@@ -275,7 +275,7 @@
       const q = Math.max(1, Math.round(sx * 2));
       const wind = realWind ? realWind.strength : state.weather === 'rain' ? 1.8 : 1;
       const driftX = realWind ? realWind.dx : 1, driftY = realWind ? realWind.dy : 0;
-      if (prob > 0) for (const [cx, cy, ck, id, r0, r1] of chimneys) {
+      if (prob > 0 || stalyKour) for (const [cx, cy, ck, id, r0, r1] of chimneys) {
         if (r0 > prob || !vis(cx, cy, 200) || !shown(ck)) continue;
         for (let k = 0; k < 9; k++) {
           const a = (t * 0.18 + k / 9 + r1) % 1;
