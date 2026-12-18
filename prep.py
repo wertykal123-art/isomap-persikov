@@ -726,6 +726,13 @@ for h in HR['hriste']:
     for _x, _y, _aa, _t in mine:
         if _t in ('houpacka', 'skluzavka', 'prolezacka', 'kolotoc'): fill(Point(_x, _y).buffer(2.0 if _t != 'houpacka' else 2.4), C['sand'])
         play.append([_x, _y, _aa, _t])
+# včelí úly (assets/upresneni.json "ule": [{"lat", "lon", "pocet", "a" směr řady ve ° od východu}]): řada úlů po 1,3 m,
+# barvy se střídají (modely ul0–ul4 v render.html)
+for _k, _u in enumerate(UP.get('ule', [])):
+    _cx, _cy = to_local(_u['lon'], _u['lat']); _ua = math.radians(_u.get('a', 0)); _n = int(_u.get('pocet', 4))
+    for _i in range(_n):
+        _o = (_i - (_n - 1) / 2) * 1.3
+        play.append([_cx + math.cos(_ua) * _o, _cy + math.sin(_ua) * _o, _ua, f'ul{(_i * 3 + _k) % 5}'])
 # středová přerušovaná čára
 for _, g, c, w, _n in roads:
     if c in ('trunk', 'primary', 'secondary', 'tertiary') or (c == 'motorway' and w >= 7):     # dálnice: čára mezi pruhy, ne na sjezdu

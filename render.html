@@ -1389,6 +1389,15 @@ function pamModely(W, R, X) {
         pushQuad(PL, f(-0.8, -0.25, 0.4), f(0.8, -0.25, 0.75), f(0.8, 0.25, 0.75), f(-0.8, 0.25, 0.4), blue, SN);
       },
     };
+    // včelí úl na podstavci (assets/upresneni.json "ule"): česno a přistávací prkénko k přední straně (-t), plechová stříška
+    const ul = (c) => (f) => {
+      for (const s of [-0.2, 0.2]) for (const t of [-0.18, 0.18]) post(f, s, t, 0.35, wood, 0.06);
+      bar(f, -0.26, 0.26, -0.24, 0.24, 0.32, 0.38, wood);
+      bar(f, -0.24, 0.24, -0.22, 0.22, 0.38, 0.66, c); bar(f, -0.24, 0.24, -0.22, 0.22, 0.67, 0.95, c);
+      bar(f, -0.15, 0.15, -0.24, -0.22, 0.40, 0.44, rope); bar(f, -0.15, 0.15, -0.32, -0.22, 0.37, 0.39, wood);
+      bar(f, -0.29, 0.29, -0.27, 0.27, 0.95, 1.02, [0.42, 0.44, 0.46]);
+    };
+    [yel, blue, grn, [0.90, 0.88, 0.82], [0.86, 0.45, 0.20]].forEach((c, k) => { M['ul' + k] = ul(c); });
     for (const [x, y, z, a, t] of scene.play || []) if (M[t]) M[t](frameAt(x, y, z, a));
     if (PL.p.length) world.add(new THREE.Mesh(geom(PL), solidMat));
   }
