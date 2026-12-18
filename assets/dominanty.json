@@ -1,0 +1,116 @@
+[
+ {
+  "name": "Kostel sv. Víta",
+  "lat": 49.631958,
+  "lon": 15.782005,
+  "text": "Podle fotek z Commons (Ben Skála 2011, Z. Karas 2007), ortofota a laseru ČÚZK: bílá jednolodní gotická stavba s vysokou šindelovou střechou, hranolová věž z roku 1696 na západě s jehlanovou střechou (laser ~25 m), polygonální presbytář na východě.",
+  "spec": {
+   "wc": [
+    232,
+    228,
+    218
+   ],
+   "rc": [
+    74,
+    70,
+    68
+   ],
+   "r": "gabled",
+   "h": 8,
+   "rh": 8,
+   "win": 4,
+   "towers": [
+    {
+     "at": "w",
+     "w": 6.2,
+     "h": 16.5,
+     "top": "pyramid",
+     "to": 24.5,
+     "tc": [
+      62,
+      60,
+      60
+     ],
+     "wc": [
+      232,
+      228,
+      218
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "Rodný dům Karla Havlíčka Borovského",
+  "lat": 49.634992,
+  "lon": 15.78085,
+  "text": "Podle fotky z Commons a ortofota: přízemní žlutý dům se štítem do ulice Havlíčkova, hnědošedá střecha (laser 6,8/8,1 m).",
+  "spec": {
+   "wc": [
+    224,
+    190,
+    92
+   ],
+   "rc": [
+    104,
+    88,
+    82
+   ],
+   "r": "gabled",
+   "h": 4.2,
+   "rh": 4.0
+  }
+ },
+ {
+  "name": "Pomník Karla Havlíčka Borovského",
+  "lat": 49.636237,
+  "lon": 15.781525,
+  "text": "Socha na vysokém podstavci na kamenné terase s litinovým plotem (fotky z Commons, laser ~7 m).",
+  "spec": {
+   "only": 1,
+   "lm": "pomnik_khb",
+   "h": 7,
+   "cls": "pomník"
+  }
+ },
+ {
+  "name": "Škola",
+  "lat": 49.63596,
+  "lon": 15.78149,
+  "text": "Podle fotky z Commons (Ben Skála 2011) a ortofota: třípatrová lososově růžová budova s nízkou červenou valbovou střechou a hodinovou věžičkou nad průčelím k pomníku.",
+  "spec": {
+   "wc": [
+    226,
+    162,
+    132
+   ],
+   "rc": [
+    176,
+    76,
+    56
+   ],
+   "r": "hipped",
+   "h": 12,
+   "rh": 4,
+   "face": [
+    49.636237,
+    15.781525
+   ],
+   "towers": [
+    {
+     "at": "front",
+     "w": 2.2,
+     "h": 16.5,
+     "top": "pyramid",
+     "to": 19,
+     "tc": [
+      120,
+      52,
+      44
+     ],
+     "clock": 1
+    }
+   ]
+  }
+ }
+]
