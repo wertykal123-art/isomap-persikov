@@ -2,187 +2,484 @@
  "stada": [
   {
    "typ": "kravy",
-   "lat": 49.654523,
-   "lon": 15.77627,
+   "lat": 49.653662,
+   "lon": 15.778411,
    "pocet": 20,
-   "radius": 55,
+   "radius": 65,
    "pozn": "pastvina nad farmou (uživatel)"
   },
   {
    "typ": "kone",
-   "lat": 49.6547,
-   "lon": 15.7756,
+   "lat": 49.653123,
+   "lon": 15.777759,
    "pocet": 2,
-   "radius": 12,
-   "pozn": "u krav nad farmou (uživatel)"
+   "radius": 14,
+   "pozn": "pastvina nad farmou (uživatel)"
+  },
+  {
+   "typ": "kravy",
+   "lat": 49.647902,
+   "lon": 15.788974,
+   "pocet": 12,
+   "radius": 20,
+   "pozn": "pastvina V koutech, pruh u lesa (uživatel)"
+  },
+  {
+   "typ": "kravy",
+   "lat": 49.646195,
+   "lon": 15.78613,
+   "pocet": 18,
+   "radius": 50,
+   "pozn": "pastvina V koutech, jižní lalok (uživatel)"
   },
   {
    "typ": "ovce",
-   "lat": 49.64815,
-   "lon": 15.79363,
+   "lat": 49.648944,
+   "lon": 15.796751,
    "pocet": 30,
-   "radius": 40,
-   "pozn": "uživatel: odkaz mířil do lesa, nejbližší louka JV – ověřit"
-  },
-  {
-   "typ": "kravy",
-   "lat": 49.649535,
-   "lon": 15.786551,
-   "pocet": 20,
    "radius": 55,
-   "pozn": "uživatel"
+   "pozn": "pastvina u lesa (uživatel)"
   },
   {
-   "typ": "kravy",
-   "lat": 49.662452,
-   "lon": 15.769565,
-   "pocet": 10,
-   "radius": 35,
-   "pozn": "uživatel"
+   "typ": "ovce",
+   "lat": 49.643443,
+   "lon": 15.782277,
+   "pocet": 11,
+   "radius": 18,
+   "pozn": "pruh u cesty (uživatel)"
+  },
+  {
+   "typ": "kone",
+   "lat": 49.643038,
+   "lon": 15.782166,
+   "pocet": 3,
+   "radius": 12,
+   "pozn": "pruh u cesty (uživatel)"
   },
   {
    "typ": "srnky",
-   "lat": 49.654026,
-   "lon": 15.770625,
+   "lat": 49.631532,
+   "lon": 15.793659,
    "pocet": 2,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "srnky",
-   "lat": 49.653811,
-   "lon": 15.749595,
-   "pocet": 3,
-   "radius": 14,
-   "pozn": "ilustrační, okraj lesa"
-  },
-  {
-   "typ": "srnky",
-   "lat": 49.636725,
-   "lon": 15.762783,
-   "pocet": 5,
-   "radius": 14,
-   "pozn": "ilustrační, okraj lesa"
-  },
-  {
-   "typ": "srnky",
-   "lat": 49.642705,
-   "lon": 15.775443,
-   "pocet": 3,
-   "radius": 14,
-   "pozn": "ilustrační, okraj lesa"
-  },
-  {
-   "typ": "srnky",
-   "lat": 49.632033,
-   "lon": 15.7436,
-   "pocet": 4,
-   "radius": 14,
-   "pozn": "ilustrační, okraj lesa"
-  },
-  {
-   "typ": "srnky",
-   "lat": 49.635034,
-   "lon": 15.756561,
+   "lat": 49.637539,
+   "lon": 15.760264,
    "pocet": 2,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "srnky",
-   "lat": 49.656055,
-   "lon": 15.730811,
-   "pocet": 5,
+   "lat": 49.62251,
+   "lon": 15.74475,
+   "pocet": 4,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "srnky",
-   "lat": 49.646276,
-   "lon": 15.775913,
+   "lat": 49.658661,
+   "lon": 15.771337,
    "pocet": 3,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "srnky",
-   "lat": 49.626954,
-   "lon": 15.758203,
-   "pocet": 5,
+   "lat": 49.646775,
+   "lon": 15.77501,
+   "pocet": 2,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "srnky",
-   "lat": 49.644818,
-   "lon": 15.787982,
+   "lat": 49.635426,
+   "lon": 15.75591,
+   "pocet": 4,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.653377,
+   "lon": 15.749412,
    "pocet": 3,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "srnky",
-   "lat": 49.645861,
-   "lon": 15.745412,
-   "pocet": 5,
+   "lat": 49.643451,
+   "lon": 15.751222,
+   "pocet": 4,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "srnky",
-   "lat": 49.624287,
-   "lon": 15.7641,
-   "pocet": 5,
-   "radius": 14,
-   "pozn": "ilustrační, okraj lesa"
-  },
-  {
-   "typ": "srnky",
-   "lat": 49.661431,
-   "lon": 15.778025,
+   "lat": 49.638067,
+   "lon": 15.79698,
    "pocet": 3,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "srnky",
-   "lat": 49.63838,
-   "lon": 15.767767,
+   "lat": 49.634101,
+   "lon": 15.734072,
+   "pocet": 5,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.626471,
+   "lon": 15.761322,
    "pocet": 3,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.624781,
+   "lon": 15.786748,
+   "pocet": 3,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.631171,
+   "lon": 15.781691,
+   "pocet": 2,
+   "radius": 14,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "srnky",
+   "lat": 49.6499,
+   "lon": 15.742597,
+   "pocet": 2,
    "radius": 14,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "prasata",
-   "lat": 49.633073,
-   "lon": 15.732005,
+   "lat": 49.659706,
+   "lon": 15.765961,
+   "pocet": 5,
+   "radius": 10,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "prasata",
+   "lat": 49.632477,
+   "lon": 15.802903,
+   "pocet": 6,
+   "radius": 10,
+   "pozn": "ilustrační, okraj lesa"
+  },
+  {
+   "typ": "prasata",
+   "lat": 49.637139,
+   "lon": 15.768224,
    "pocet": 4,
    "radius": 10,
    "pozn": "ilustrační, okraj lesa"
   },
   {
    "typ": "prasata",
-   "lat": 49.649193,
-   "lon": 15.753391,
-   "pocet": 3,
+   "lat": 49.635951,
+   "lon": 15.728198,
+   "pocet": 6,
    "radius": 10,
    "pozn": "ilustrační, okraj lesa"
+  }
+ ],
+ "louky": [
+  {
+   "nazev": "pastvina V koutech (uživatel, Mapy.com)",
+   "q": [
+    [
+     49.6499604,
+     15.7896548
+    ],
+    [
+     49.6499742,
+     15.7904309
+    ],
+    [
+     49.6442952,
+     15.789102
+    ],
+    [
+     49.6439854,
+     15.7880282
+    ],
+    [
+     49.6444948,
+     15.7859551
+    ],
+    [
+     49.6446738,
+     15.7859551
+    ],
+    [
+     49.6449422,
+     15.7868907
+    ],
+    [
+     49.6453621,
+     15.7864867
+    ],
+    [
+     49.6456857,
+     15.7851152
+    ],
+    [
+     49.6454034,
+     15.7834886
+    ],
+    [
+     49.6484116,
+     15.7854023
+    ],
+    [
+     49.6482877,
+     15.7860189
+    ],
+    [
+     49.6461744,
+     15.787603
+    ],
+    [
+     49.6478953,
+     15.7886236
+    ],
+    [
+     49.6479779,
+     15.7886555
+    ]
+   ]
   },
   {
-   "typ": "prasata",
-   "lat": 49.652733,
-   "lon": 15.754635,
-   "pocet": 3,
-   "radius": 10,
-   "pozn": "ilustrační, okraj lesa"
+   "nazev": "ovčí pastvina u lesa (dílčí pole ZABAGED, potvrdil uživatel)",
+   "q": [
+    [
+     49.648621,
+     15.795059
+    ],
+    [
+     49.648628,
+     15.795062
+    ],
+    [
+     49.648632,
+     15.795037
+    ],
+    [
+     49.648968,
+     15.795172
+    ],
+    [
+     49.6491,
+     15.79525
+    ],
+    [
+     49.649158,
+     15.795272
+    ],
+    [
+     49.649236,
+     15.795276
+    ],
+    [
+     49.649182,
+     15.795298
+    ],
+    [
+     49.649079,
+     15.795304
+    ],
+    [
+     49.648992,
+     15.795417
+    ],
+    [
+     49.648953,
+     15.795544
+    ],
+    [
+     49.648939,
+     15.795635
+    ],
+    [
+     49.648924,
+     15.795768
+    ],
+    [
+     49.648923,
+     15.796002
+    ],
+    [
+     49.649129,
+     15.796586
+    ],
+    [
+     49.649214,
+     15.796586
+    ],
+    [
+     49.649334,
+     15.796536
+    ],
+    [
+     49.649786,
+     15.797338
+    ],
+    [
+     49.649554,
+     15.797575
+    ],
+    [
+     49.649315,
+     15.797795
+    ],
+    [
+     49.649258,
+     15.797899
+    ],
+    [
+     49.649216,
+     15.798033
+    ],
+    [
+     49.64916,
+     15.798364
+    ],
+    [
+     49.648088,
+     15.797807
+    ],
+    [
+     49.647945,
+     15.797076
+    ],
+    [
+     49.647929,
+     15.797084
+    ],
+    [
+     49.647905,
+     15.796973
+    ],
+    [
+     49.647907,
+     15.79698
+    ],
+    [
+     49.647947,
+     15.796943
+    ],
+    [
+     49.647941,
+     15.796928
+    ],
+    [
+     49.648045,
+     15.796785
+    ],
+    [
+     49.648055,
+     15.7968
+    ],
+    [
+     49.648137,
+     15.796654
+    ],
+    [
+     49.648249,
+     15.796365
+    ],
+    [
+     49.648288,
+     15.796257
+    ],
+    [
+     49.648275,
+     15.796247
+    ],
+    [
+     49.648407,
+     15.795775
+    ],
+    [
+     49.648462,
+     15.795545
+    ],
+    [
+     49.648529,
+     15.795154
+    ],
+    [
+     49.648545,
+     15.79516
+    ],
+    [
+     49.648549,
+     15.795129
+    ],
+    [
+     49.648621,
+     15.795059
+    ]
+   ]
   },
   {
-   "typ": "prasata",
-   "lat": 49.657836,
-   "lon": 15.735858,
-   "pocet": 4,
-   "radius": 10,
-   "pozn": "ilustrační, okraj lesa"
+   "nazev": "pastvina u cesty (uživatel, Mapy.com)",
+   "q": [
+    [
+     49.6438378,
+     15.7820999
+    ],
+    [
+     49.6437575,
+     15.7828046
+    ],
+    [
+     49.6432983,
+     15.7826672
+    ],
+    [
+     49.6432753,
+     15.7826539
+    ],
+    [
+     49.6427128,
+     15.7823791
+    ],
+    [
+     49.6426783,
+     15.7820246
+    ],
+    [
+     49.642664,
+     15.7819182
+    ],
+    [
+     49.6427271,
+     15.7817631
+    ],
+    [
+     49.6430199,
+     15.7818118
+    ]
+   ]
   }
  ]
 }

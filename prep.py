@@ -406,6 +406,13 @@ for g, cr in ZORNA:
             if not l.is_empty: line(l, C[cr + '2'], 0.6)
             k += 2.0
 
+# ruční louky a pastviny (assets/upresneni.json "louky": [{"q": [[lat, lon], …]}]) mají přednost před poli z dat:
+# ZABAGED a ortofoto berou vypasenou nebo posečenou louku za ornou půdu
+for _lk in UP.get('louky', []):
+    _q = _lk['q'] if isinstance(_lk, dict) else _lk
+    _g = shapely.make_valid(Polygon(list(zip(*[np.asarray(v, float) for v in to_local([q[1] for q in _q], [q[0] for q in _q])]))))
+    if _g.intersects(_zb): fill(_g, C['meadow'])
+
 inf = load('infrastructure')
 parkings = []
 for _, r in inf.iterrows():
