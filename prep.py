@@ -734,11 +734,12 @@ for _k, _u in enumerate(UP.get('ule', [])):
     for _i in range(_n):
         _r_, _c_ = divmod(_i, _vr); _m = min(_vr, _n - _r_ * _vr)
         _o, _q = (_c_ - (_m - 1) / 2) * 1.3, (_r_ - (_rad - 1) / 2) * 1.8
-        play.append([_cx + math.cos(_ua) * _o - math.sin(_ua) * _q, _cy + math.sin(_ua) * _o + math.cos(_ua) * _q, _ua, f'ul{(_i * 3 + _k) % 5}'])
+        _x, _y = _cx + math.cos(_ua) * _o - math.sin(_ua) * _q, _cy + math.sin(_ua) * _o + math.cos(_ua) * _q
+        if EXT_P.contains(Point(_x, _y)): play.append([_x, _y, _ua, f'ul{(_i * 3 + _k) % 5}'])   # jen čtverec a okraj: jinde je terén špatně
 # myslivecké posedy (assets/upresneni.json "posedy": [{"lat", "lon", "smer" kam posed hledí, ve ° od východu}])
 for _u in UP.get('posedy', []):
     _cx, _cy = to_local(_u['lon'], _u['lat'])
-    play.append([_cx, _cy, math.radians(_u.get('smer', 0)) + math.pi / 2, 'posed'])
+    if EXT_P.contains(Point(_cx, _cy)): play.append([_cx, _cy, math.radians(_u.get('smer', 0)) + math.pi / 2, 'posed'])
 # středová přerušovaná čára
 for _, g, c, w, _n in roads:
     if c in ('trunk', 'primary', 'secondary', 'tertiary') or (c == 'motorway' and w >= 7):     # dálnice: čára mezi pruhy, ne na sjezdu
