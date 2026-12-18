@@ -1,0 +1,6 @@
+// Cloudflare Workers: celá větev gh-pages je hotová statická mapa (site/ z izomapy), nasazuje se jako statické soubory
+{
+  "name": "isomap-persikov",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "not_found_handling": "404-page" }
+}

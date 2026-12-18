@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isomap-persikov.wertykal123.workers.dev/sitemap.xml
