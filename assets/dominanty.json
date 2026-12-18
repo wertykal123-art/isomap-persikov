@@ -112,5 +112,17 @@
     }
    ]
   }
+ },
+ {
+  "name": "Chalupa",
+  "lat": 49.651898,
+  "lon": 15.780092,
+  "text": "",
+  "spec": {
+   "only": 1,
+   "lm": "chalupa_ev10",
+   "h": 4,
+   "cls": "chalupa"
+  }
  }
 ]

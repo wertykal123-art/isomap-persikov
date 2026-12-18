@@ -595,5 +595,9 @@
    "smer": -158,
    "pozn": "ilustrační"
   }
+ ],
+ "skryt_budovy": [
+  "6151fd18-70d9-40fe-9808-e699696ebca7",
+  "e4779aec-d6dd-43f1-8fa9-783450d812a9"
  ]
 }
