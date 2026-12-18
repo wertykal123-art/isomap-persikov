@@ -1,0 +1,56 @@
+{
+ "nazev": "Havlíčkova Borová",
+ "titulek": "Izometrický Peršíkov a Havlíčkova Borová",
+ "h1": [
+  "Izometrický Peršíkov a",
+  "Havlíčkova Borová"
+ ],
+ "podtitul": "Peršíkov a Havlíčkova Borová z otevřených dat, ve stylu SimCity 2000.",
+ "popis": "Izometrická pixel-art mapa: Peršíkov a Havlíčkova Borová ve stylu SimCity 2000. Roční období, den a noc, počasí.",
+ "url": "",
+ "stred": [
+  15.775476,
+  49.631637
+ ],
+ "polovina": 1150.0,
+ "ctverce": [
+  [
+   -1,
+   1
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   -1,
+   0
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   0
+  ]
+ ],
+ "rozliseni": "zakladni",
+ "href": 554.3,
+ "dno": -115,
+ "mhd": {
+  "gtfs": null,
+  "zdroj": null,
+  "zdroj_url": null
+ },
+ "vanocni_strom": null,
+ "potoky": true
+}
