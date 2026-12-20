@@ -1,0 +1,8 @@
+{
+  "id": "zvirata",
+  "name": "Zvířata na pastvinách",
+  "version": "1.0.0",
+  "description": "Stáda z assets/upresneni.json (stada: krávy, koně, ovce, srnky, divoká prasata) kreslí prohlížeč místo dlaždic: pasou se, popocházejí, mláďata se drží matek, v noci a v zimě se stáhnou do hloučku a polehávají. Ilustrační, poloha podle hodin, všichni návštěvníci vidí totéž.",
+  "hook": "overlay_hook.py",
+  "scripts": ["zvirata.js"]
+}

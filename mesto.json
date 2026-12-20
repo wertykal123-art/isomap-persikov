@@ -52,5 +52,7 @@
     "zdroj_url": null
   },
   "vanocni_strom": null,
-  "potoky": true
+  "potoky": true,
+  "pocasi": true,
+  "vitr": true
 }

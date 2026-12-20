@@ -2091,7 +2091,9 @@ Image.fromarray((np.clip(lm_img, 0, 1) * 255).astype(np.uint8)).save(f'{OUT}/lig
 
 # stáda zvířat na pastvinách (assets/upresneni.json -> stada): krávy, koně, srnky, ovce, divoká prasata
 herds_out = []
-for h in UP.get('stada', UP.get('herds', [])):
+_zv = 'assets/doplnky/zvirata.json'   # stáda kreslí prohlížeč (doplněk zvirata), do dlaždic ne
+_zv = os.path.isfile(_zv) and json.load(open(_zv, encoding='utf-8')).get('enabled', True) is not False
+for h in ([] if _zv else UP.get('stada', UP.get('herds', []))):
     typ_raw = str(h.get('typ', h.get('type', 'cow'))).lower()
     typ = ('horse' if any(k in typ_raw for k in ('kun', 'kone', 'horse')) else 'deer' if any(k in typ_raw for k in ('srn', 'deer'))
            else 'sheep' if any(k in typ_raw for k in ('ovc', 'ovec', 'sheep')) else 'boar' if any(k in typ_raw for k in ('pras', 'kanec', 'boar'))
