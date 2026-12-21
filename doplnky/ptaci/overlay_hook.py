@@ -1,8 +1,11 @@
 """Ptáci (doplněk): z assets/doplnky/ptaci.json předá prohlížeči vodní plochy `vody` (ručně kreslená voda: vlastní "voda",
 jinak "voda" z doplňku lode; k ní rybníky a jezera z dat mapy od `rybniky_ha`, nastroje/vody.py), počty hloučků, kolonie,
-racky za lodí a místa volavek: body v největších plochách rákosí (assets/rakosi.json) u vody, ne celé polygony."""
+racky za lodí a místa volavek: body v největších plochách rákosí (assets/rakosi.json) u vody, posunuté na břeh (volavka
+nestojí na volné hladině), ne celé polygony. Stromy do 20 m od vody jdou po čtvercích do site/doplnky/ptaci/stromy_<i>_<j>.json
+(jako u doplňku zvirata), aby pták za korunou zmizel; data čtverců mají jen stromy u cest."""
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -11,15 +14,25 @@ from typing import Any
 KLICE = ('kachny', 'labute', 'volavky', 'racci', 'hejna', 'hnizdiste', 'kolonie', 'racci_za_lodi')
 
 
-def mista_volavek(rakosi: list, vody: list, pocet: int, okraj: float = 30.0) -> list[list[float]]:
-    """Až `pocet` × 3 body [lat, lon] uvnitř největších ploch rákosí, které leží ve vodě z `vody` nebo do `okraj` m od ní
-    (rákosí jinde, třeba v mokřadu bez vody v mapě, volavka nepotřebuje). Na každou plochu bod uvnitř a dva další."""
+def mista_volavek(rakosi: list, vody: list, pocet: int, okraj: float = 30.0, breh: float = 1.2) -> list[list[float]]:
+    """Až `pocet` × 3 body [lat, lon] z největších ploch rákosí, které leží ve vodě z `vody` nebo do `okraj` m od ní
+    (rákosí jinde, třeba v mokřadu bez vody v mapě, volavka nepotřebuje). Na každou plochu bod uvnitř a dva další;
+    bod na vodě se posune na nejbližší břeh a `breh` m na souš (dlaždice kreslí vodu i pod rákosím)."""
     import shapely
     lat0 = vody[0][0][0][0]
     kx, ky = 111320 * math.cos(math.radians(lat0)), 111320       # metry na stupeň (na pár km stačí)
     P = lambda r: shapely.Polygon([(q[1] * kx, q[0] * ky) for q in r]).buffer(0)
     jezero = shapely.union_all([P(v[0]).difference(shapely.union_all([P(r) for r in v[1:]] or [shapely.Polygon()])) for v in vody])   # obrys bez ostrovů
     plochy = sorted((p for p in (P(r) for r in rakosi if len(r) >= 3) if p.area > 50 and p.distance(jezero) <= okraj), key=lambda p: -p.area)
+    hrana = jezero.boundary
+
+    def na_breh(b):
+        if not jezero.contains(b):
+            return b
+        q = hrana.interpolate(hrana.project(b))
+        dx, dy = q.x - b.x, q.y - b.y
+        d = math.hypot(dx, dy) or 1.0
+        return shapely.Point(q.x + dx / d * breh, q.y + dy / d * breh)
     out = []
     for p in plochy[:pocet]:
         x0, y0, x1, y1 = p.bounds
@@ -30,7 +43,7 @@ def mista_volavek(rakosi: list, vody: list, pocet: int, okraj: float = 30.0) -> 
             q = shapely.Point(x0 + (x1 - x0) * _halton(k + 1, 2), y0 + (y1 - y0) * _halton(k + 1, 3))
             if p.contains(q) and all(q.distance(b) > 6 for b in body):
                 body.append(q)
-        out += [[round(b.y / ky, 7), round(b.x / kx, 7)] for b in body]
+        out += [[round(b.y / ky, 7), round(b.x / kx, 7)] for b in map(na_breh, body)]
     return out
 
 
@@ -70,7 +83,43 @@ def build_overlay(ctx: dict[str, Any]) -> dict[str, Any] | bool:
     rk = assets / 'rakosi.json'
     if nv > 0 and rk.is_file():
         out['rakosi'] = mista_volavek(json.loads(rk.read_text(encoding='utf-8')).get('plochy') or [], vody, max(6, nv * 2))
+    if ctx.get('site_dir') and ctx.get('build_dir'):
+        stromy_u_vody(out, vody, Path(ctx['site_dir'], 'doplnky', ctx['plugin_id']))
     return out
+
+
+def stromy_u_vody(out: dict, vody: list, cil: Path, okraj: float = 20.0) -> None:
+    """Stromy do `okraj` m od vody (a od volavek) po čtvercích do cil/stromy_<i>_<j>.json; out['stromy'] = {čtverec: otisk},
+    out['st'][k] = čtverce stromů k-té vody (prohlížeč je stáhne, až jsou ptáci na ní vidět zblízka), out['sr'] = totéž pro volavky."""
+    import shapely
+    import geo
+    L = lambda r: [tuple(float(v) for v in geo.to_local(q[1], q[0])) for q in r]
+    pl = [shapely.Polygon(L(v[0]), [L(r) for r in v[1:]]).buffer(0) for v in vody]
+    okoli = [p.buffer(okraj) for p in pl]
+    rk = [shapely.Point(*L([q])[0]).buffer(okraj) for q in out.get('rakosi') or []]
+    oblast = shapely.union_all(okoli + rk)
+    shapely.prepare(oblast)
+    cil.mkdir(parents=True, exist_ok=True)
+    out['stromy'] = {}
+    for c in geo.CHUNKS:
+        sf = Path(geo.chunk_dir(c), 'scene.json')
+        if not sf.is_file():
+            continue
+        ox, oy = geo.chunk_center(c)
+        t = [[round(t[0] + ox, 2), round(t[1] + oy, 2), round(t[2], 1), t[3], t[4], t[5] if len(t) > 5 else 0]
+             for t in json.loads(sf.read_text(encoding='utf-8')).get('trees') or []
+             if not (len(t) > 5 and t[5] == 2) and abs(t[0]) <= geo.HALF and abs(t[1]) <= geo.HALF
+             and oblast.contains(shapely.Point(t[0] + ox, t[1] + oy))]
+        if t:
+            txt = json.dumps(t, separators=(',', ':'))
+            (cil / f'stromy_{c[0]}_{c[1]}.json').write_text(txt, encoding='utf-8')
+            out['stromy'][f'{c[0]}_{c[1]}'] = hashlib.md5(txt.encode()).hexdigest()[:8]
+    def ctv(g):                                                # čtverce, do kterých oblast g zasahuje a mají stromy
+        x0, y0, x1, y1 = g.bounds
+        return [k for c in geo.CHUNKS if (k := f'{c[0]}_{c[1]}') in out['stromy'] and (lambda cx, cy: cx - geo.HALF <= x1
+                and cx + geo.HALF >= x0 and cy - geo.HALF <= y1 and cy + geo.HALF >= y0)(*geo.chunk_center(c))]
+    out['st'] = [ctv(g) for g in okoli]
+    out['sr'] = [ctv(g) for g in rk]
 
 
 if __name__ == '__main__':                                     # samokontrola: .venv/bin/python doplnky/ptaci/overlay_hook.py
@@ -85,7 +134,8 @@ if __name__ == '__main__':                                     # samokontrola: .
         o = build_overlay({'data_file': a / 'doplnky' / 'ptaci.json', 'assets_dir': a})
         assert o['vody'] == [[sq(50, 14, 0.01)]] and o['kachny'] == {'hloucky': 2}, o
         assert o['kolonie'] == kol and o['racci_za_lodi'] == {'pocet': [3, 6]} and 'cizi' not in o, o   # kolonie a racci za lodí projdou
-        assert 1 <= len(o['rakosi']) <= 3 and all(50.0001 <= p[0] <= 50.0004 and 14.0001 <= p[1] <= 14.0004 for p in o['rakosi']), o['rakosi']   # rákosí daleko od vody vynechá
+        assert 1 <= len(o['rakosi']) <= 3 and all(49.99995 <= p[0] <= 50.0004 and 13.99995 <= p[1] <= 14.0004 for p in o['rakosi']), o['rakosi']   # rákosí daleko od vody vynechá
+        assert all(p[0] < 50 or p[1] < 14 for p in o['rakosi']), o['rakosi']   # volavka na břehu, ne na hladině
         (a / 'doplnky' / 'lode.json').unlink()
         assert build_overlay({'data_file': a / 'doplnky' / 'ptaci.json', 'assets_dir': a}) is False   # bez vody nic
     print('ptaci hook OK')
