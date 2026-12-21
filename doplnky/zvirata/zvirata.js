@@ -127,7 +127,8 @@
         const dark = night > 0.6, fN = Math.round((1 - 0.55 * Math.min(1, night)) * 40) / 40, sk = `${Math.round(u * 100)}|${fN}|${dark}`;
         if (sk !== sprKey) { sprKey = sk; SPR.clear(); FN = fN; }
         const share = (WEATHER[view.weather] ?? 1) * (view.eco ? 0.7 : 1);
-        const herdVis = D.stada.map(([x, y, r], hi) => { const p = toImg(x, y, gz(x, y)); const v = view.vis(p[0], p[1], r / Math.max(0.01, u) * 12 + 60); if (v && u >= 0.3) stromy(hi); return v; });
+        // stádo je vidět, když jeho kruh (poloměr r m = r * 10 * u bodů, ×2 na izometrii) zasahuje do obrazovky
+        const herdVis = D.stada.map(([x, y, r], hi) => { const p = toImg(x, y, gz(x, y)); const v = view.vis(p[0], p[1], r * 20 * u + 60); if (v && u >= 0.3) stromy(hi); return v; });
         const list = [];
         const add = (x, y, A, P, young, side) => {
           const z = gz(x, y), ip = toImg(x, y, z);
