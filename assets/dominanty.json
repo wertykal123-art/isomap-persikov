@@ -304,5 +304,17 @@
    "h": 4.8,
    "cls": "kaple"
   }
+ },
+ {
+  "name": "Boží muka",
+  "lat": 49.6539985,
+  "lon": 15.7770485,
+  "text": "Boží muka nad pastvinou v Peršíkově (poloha od místního), ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "bozi_muka",
+   "h": 4.0,
+   "cls": "boží muka"
+  }
  }
 ]
