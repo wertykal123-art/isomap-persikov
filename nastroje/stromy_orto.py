@@ -6,8 +6,8 @@
 # stahuje jen dlaždice 300 × 300 m se zástavbou do build/orto_stromy/ (cache, po přerušení pokračuje)
 # jehličnan / listnáč: z archivního ortofota snímaného bez listí (build/orto_bezlisti/), jinak odhadem z barvy
 # spouštět z kořene repa: python nastroje/stromy_orto.py   (stažení ~5 min, výpočet ~10 min)
-# --vse: celá mapa, i stromořadí a remízky v polích a podél potoků daleko od domů; v dlaždicích bez budov se nehledá
-#        v lese z masky ortofota (build/les_maska.png z nastroje/les.py), ten sází prep.py (stažení a výpočet ~5× déle)
+# --vse: celá mapa, i stromořadí a remízky v polích a podél potoků daleko od domů (stažení a výpočet ~5× déle); les z dat
+#        se vynechává stejně jako v zástavbě, na loukách platí kontrola výšky podle DMP OK
 import glob, json, os, subprocess, sys
 sys.path.insert(0, '.')
 from nastroje.orto import snimkovani
@@ -220,24 +220,6 @@ def _vyjimky(ex, tree, x0, y1, w, h):
     return nd.binary_dilation(np.asarray(im), np.ones((5, 5)))
 
 
-def _les_maska():
-    """les z ortofota (nastroje/les.py): (maska, x0, y1, m/px) nebo None"""
-    if not (os.path.exists('build/les_maska.png') and os.path.exists('build/les_maska.json')): return None
-    from PIL import Image
-    x0, y1, mm = json.load(open('build/les_maska.json', encoding='utf-8'))['x0y1m']
-    return np.asarray(Image.open('build/les_maska.png').convert('L')) > 0, x0, y1, mm
-
-
-def _les_dlazdice(lesm, x0, y1, w, h):
-    """maska lesa převzorkovaná na pixely dlaždice ortofota (levý horní roh x0, y1)"""
-    m, mx0, my1, mm = lesm
-    jj = ((x0 + (np.arange(w) + 0.5) * M - mx0) / mm).astype(int); ii = ((my1 - (y1 - (np.arange(h) + 0.5) * M)) / mm).astype(int)
-    ok_i = (ii >= 0) & (ii < m.shape[0]); ok_j = (jj >= 0) & (jj < m.shape[1])
-    out = np.zeros((h, w), bool)
-    out[np.ix_(ok_i, ok_j)] = m[np.ix_(ii[ok_i], jj[ok_j])]
-    return out
-
-
 def _laser(geo):
     """body vegetace (třída 5) s výškou nad terénem; terén = lineární prolnutí bodů třídy 2.
     -> ((x, y, výška) vegetace, (x, y) země) v místních m. Laser je zřejmě bez listí (v Doksech pod polovinou korun
@@ -290,7 +272,6 @@ def main():
     tiles = [(tx, ty) for ty in range(0, H, T) for tx in range(0, W, T) if vse or (tx, ty) in jen]
     print('dlaždic se zástavbou', len(jen & set(tiles)), 'z', len(range(0, H, T)) * len(range(0, W, T)),
           '(--vse: prochází všechny)' if vse else '', flush=True)
-    lesm = _les_maska() if vse else None
     for n, (tx, ty) in enumerate(tiles):
         _soubor(geo, X0, Y1, W, H, tx, ty)
         if n % 20 == 0: print('ortofoto', n, len(tiles), flush=True)
@@ -326,7 +307,6 @@ def main():
                 x0, y0 = max(0, ox), max(0, oy); x1, y1 = min(big.shape[1], ox + b.shape[1]), min(big.shape[0], oy + b.shape[0])
                 if x1 > x0 and y1 > y0: big[y0:y1, x0:x1] = b[y0 - oy:y1 - oy, x0 - ox:x1 - ox]
         exm = _vyjimky(ex, tree, X0 + tx * M, Y1 - ty * M, w, h)
-        if lesm is not None and (tx, ty) not in jen: exm = exm | _les_dlazdice(lesm, X0 + tx * M, Y1 - ty * M, w, h)
         bl = _soubor(geo, X0, Y1, W, H, tx, ty, wms_bl, f'build/orto_bezlisti/{rok}') if rok else None
         if bl is not None and bl.shape[:2] != (h, w): bl = None
         for i, j, r, con in koruny_stromu(big):
