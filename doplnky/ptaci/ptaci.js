@@ -112,7 +112,7 @@
           const [lo, hi] = cfg?.pocet ?? [nMin, nMax], N = lo + Math.floor(rnd(z + 7) * (hi - lo + 1)), sw = druh === 'labute';
           const m = [];                                        // členové: pevný posun od středu hloučku (labutě dál od sebe)
           for (let j = 0; j < N; j++) { const a = rnd(z + 20 + j) * 6.283, r = (sw ? 2 : 0.8) + (sw ? 4 : 2.8) * Math.sqrt(rnd(z + 40 + j)); m.push({ dx: Math.cos(a) * r, dy: Math.sin(a) * r, f: sw ? 'labut' : rnd(z + 60 + j) < 0.5 ? 'kacer' : 'kachna', ph: rnd(z + 80 + j) * 6.28 }); }
-          flocks.push({ V, druh, z, pts, len, m, v: v * (0.8 + rnd(z + 8) * 0.4), off: rnd(z + 9) * 1e4, q: rnd(z + 10), young: rnd(z + 11) < (sw ? 0.6 : 0.5), nY: (sw ? 2 : 4) + Math.floor(rnd(z + 12) * 4) });
+          flocks.push({ V, bi, druh, z, pts, len, m, v: v * (0.8 + rnd(z + 8) * 0.4), off: rnd(z + 9) * 1e4, q: rnd(z + 10), young: rnd(z + 11) < (sw ? 0.6 : 0.5), nY: (sw ? 2 : 4) + Math.floor(rnd(z + 12) * 4) });
         }
       };
       B.forEach((V, bi) => {                                 // kachny na hlouček 5 ha, labutě 10 ha a jen na vodě od 1 ha
@@ -127,10 +127,13 @@
 
       // volavky: body v rákosí; okno 5 min = stojí na místě, na konci okna popojde (pár metrů) nebo za 20 min přeletí jinam
       const REED = (D.rakosi || []).map(W), WIN = 300;
+      // stromy u vody (data čtverců mají jen stromy u cest): stáhnou se, až jsou ptáci na vodě vidět zblízka, ať je koruna zakryje
+      const maStromy = new Set(), stromy = (ks) => { for (const k of ks || []) if (!maStromy.has(k)) { maStromy.add(k); fetch(`doplnky/${ID}/stromy_${k}.json?${D.stromy[k]}`).then((r) => (r.ok ? r.json() : [])).then(api.addTrees).catch(() => {}); } };
       const herons = REED.length ? Array.from({ length: Math.max(0, D.volavky ?? 3) }, (_, i) => i) : [];
-      const heronSpot = (i, w) => {
+      const naVode = (x, y) => B.some((V) => inside(V, x, y));
+      const heronSpot = (i, w) => {                          // místo na břehu (hook body posunul z rákosí na souš), popojití jen po souši
         const b = REED[Math.floor(rnd(i * 13 + Math.floor(w / 4) * 7.7) * REED.length)], j = [(rnd(i * 5 + w * 3.3) - 0.5) * 5, (rnd(i * 7 + w * 2.9) - 0.5) * 5];
-        return [b[0] + j[0], b[1] + j[1]];
+        return naVode(b[0] + j[0], b[1] + j[1]) ? b : [b[0] + j[0], b[1] + j[1]];
       };
       const heronPose = (i, now) => {
         const t = now / 1000 + rnd(i + 40) * WIN * 4, w = Math.floor(t / WIN), f = t - w * WIN, a = heronSpot(i, w), b = heronSpot(i, w + 1);
@@ -213,6 +216,7 @@
             if (F.q >= share) continue;
             const c = flockPose(F, now, dark), z = gz(c.x, c.y), dirF = face(c.x, c.y, c.hx, c.hy), sw = F.druh === 'labute';
             if (!view.vis(...toImg(c.x, c.y, z).slice(0, 2), 120)) continue;
+            if (D.stromy) stromy(D.st?.[F.bi]);
             if (kids && F.young && !dark) {                    // rodina: rodiče vpředu, mláďata v řadě za nimi
               const l = Math.hypot(c.hx, c.hy) || 1, bx = -c.hx / l, by = -c.hy / l;
               const adults = sw ? [[by * 1.2, -bx * 1.2], [-by * 1.2, bx * 1.2]] : [[0, 0]];
@@ -227,6 +231,7 @@
               add(x, y, z, dark ? M.f + 'S' : M.f, dir, dark ? 0 : sw ? 6 : 3, F.druh);
             }
           }
+          if (!dark && herons.length && D.stromy) for (const ks of D.sr || []) stromy(ks);
           if (!dark) for (const i of herons) {
             const p = heronPose(i, now), z = gz(p.x, p.y) + p.h, fly = p.m === 'fly' && p.h > 1;
             const f = fly ? (Math.sin(tt * 6 + i) > 0 ? 'letA' : 'letB') : p.m === 'walk' && Math.sin(tt * 5) > 0 ? 'volavkaK' : 'volavka';
