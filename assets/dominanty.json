@@ -309,11 +309,11 @@
   "name": "Boží muka",
   "lat": 49.6539985,
   "lon": 15.7770485,
-  "text": "Boží muka nad pastvinou v Peršíkově (poloha od místního), ilustrační model (skutečný vzhled neověřen).",
+  "text": "Boží muka nad pastvinou v Peršíkově: moderní stéla, tmavý válec s nerezovým pásem a nápisem „…ale Bůh dal vzrůst“ (podle fotky od místního).",
   "spec": {
    "only": 1,
-   "lm": "bozi_muka",
-   "h": 4.0,
+   "lm": "stela",
+   "h": 2.85,
    "cls": "boží muka"
   }
  }

@@ -122,6 +122,23 @@ export const landmarks = {
     box(f, -0.03, 0.03, -0.03, 0.03, top, top + 0.45, [0.20, 0.20, 0.22]);
     box(f, -0.15, 0.15, -0.03, 0.03, top + 0.27, top + 0.33, [0.20, 0.20, 0.22]);
   }); },
+  stela(b, c) { return drobna(b, c, (box, f, { pushQuad, pushTri, X }) => {   // moderní stéla: tmavý válec se svislou drážkou a nerezovým pásem
+    const K = [0.26, 0.28, 0.30], DRAZKA = [0.10, 0.11, 0.12], NEREZ = [0.80, 0.81, 0.82], DLAZBA = [0.62, 0.62, 0.60], AW = [0, 1, 1, 0];
+    box(f, -0.7, 0.7, -1.5, -0.55, 0, 0.06, DLAZBA);                          // betonová deska před stélou (ke kameře)
+    const N = 20, R = 0.42, H = 2.85, G0 = -Math.PI / 2 - 0.13, G1 = -Math.PI / 2 + 0.13;   // drážka na straně ke kameře
+    const pt = (a, r, z) => f(Math.cos(a) * r, Math.sin(a) * r, z);
+    const pas = (z0, z1, col, r) => { for (let i = 0; i < N; i++) { const a0 = i / N * 2 * Math.PI - Math.PI / 2 + 0.13, a1 = (i + 1) / N * 2 * Math.PI - Math.PI / 2 + 0.13;
+      const b1 = Math.min(a1, G0 + 2 * Math.PI); if (b1 > a0) pushQuad(X, pt(a0, r, z0), pt(b1, r, z0), pt(b1, r, z1), pt(a0, r, z1), col, AW); } };
+    pas(0, 2.0, K, R); pas(2.0, 2.22, NEREZ, R + 0.01); pas(2.22, H, K, R);
+    const ri = 0.26, hl = H - 0.12;                                           // drážka: zapuštěné dno a dva boky; levá půlka nižší
+    pushQuad(X, pt(G0, ri, 0), pt(G1, ri, 0), pt(G1, ri, hl), pt(G0, ri, hl), DRAZKA, AW);
+    pushQuad(X, pt(G0, R, 0), pt(G0, ri, 0), pt(G0, ri, H), pt(G0, R, H), DRAZKA, AW);
+    pushQuad(X, pt(G1, ri, 0), pt(G1, R, 0), pt(G1, R, hl), pt(G1, ri, hl), DRAZKA, AW);
+    for (let i = 0; i < N; i++) {                                             // víko: půlka vpravo od drážky výš
+      const a0 = G1 + i / N * (2 * Math.PI - 0.26), a1 = G1 + (i + 1) / N * (2 * Math.PI - 0.26), z = a0 < G1 + Math.PI ? hl : H;
+      pushTri(X, f(0, 0, z), pt(a0, R, z), pt(a1, R, z), K, AW);
+    }
+  }); },
   obelisk(b, c) { return drobna(b, c, (box, f) => {
     const K = [0.58, 0.57, 0.54], K2 = [0.66, 0.65, 0.62];
     box(f, -0.8, 0.8, -0.8, 0.8, 0, 0.3, K);
