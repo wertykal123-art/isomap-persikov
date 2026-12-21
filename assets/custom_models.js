@@ -97,4 +97,82 @@ export const landmarks = {
     box(fk, 0.6, 0.72, 0.5, 0.62, 2.3, 3.4, [0.12, 0.12, 0.13]);                       // kouřovod
     return true;
   },
+  // drobné stavby z OpenStreetMap (historic=wayside_cross/wayside_shrine, memorial, bell_tower): malé ilustrační modely
+  // na bodu z OSM; natočení v "spec.a" (° od východu), bez něj 0. Skutečný vzhled jednotlivých křížů neznáme.
+  kriz(b, c) { return drobna(b, c, (box, f) => {
+    const ZULA = [0.62, 0.60, 0.56], ZULA2 = [0.70, 0.68, 0.64], LITINA = [0.16, 0.17, 0.19];
+    box(f, -0.55, 0.55, -0.55, 0.55, 0, 0.25, ZULA);                      // stupeň
+    box(f, -0.32, 0.32, -0.32, 0.32, 0.25, 1.35, ZULA2);                   // podstavec
+    box(f, -0.38, 0.38, -0.38, 0.38, 1.35, 1.5, ZULA);                     // římsa
+    box(f, -0.05, 0.05, -0.05, 0.05, 1.5, 3.1, LITINA);                    // kříž
+    box(f, -0.36, 0.36, -0.05, 0.05, 2.55, 2.65, LITINA);
+    box(f, -0.08, 0.08, -0.1, -0.05, 2.15, 2.6, [0.78, 0.70, 0.52]);      // korpus
+  }); },
+  bozi_muka(b, c) { return drobna(b, c, (box, f, { pushQuad, X }) => {
+    const OMITKA = [0.86, 0.84, 0.78], SOKL = [0.58, 0.56, 0.52], NIKA = [0.24, 0.22, 0.24], STR = [0.50, 0.22, 0.16];
+    box(f, -0.4, 0.4, -0.4, 0.4, 0, 0.35, SOKL);
+    box(f, -0.3, 0.3, -0.3, 0.3, 0.35, 2.1, OMITKA);                       // pilíř
+    box(f, -0.45, 0.45, -0.45, 0.45, 2.1, 2.9, OMITKA);                    // hlava s nikami
+    for (const [s0, s1, t0, t1] of [[-0.2, 0.2, -0.46, -0.45], [-0.2, 0.2, 0.45, 0.46], [-0.46, -0.45, -0.2, 0.2], [0.45, 0.46, -0.2, 0.2]])
+      box(f, s0, s1, t0, t1, 2.25, 2.75, NIKA);
+    const r = 0.6, z = 2.95, top = 3.55, ROOF = [0, 1, 1, 0];
+    box(f, -0.52, 0.52, -0.52, 0.52, 2.9, 2.95, SOKL);
+    for (const [a, bb, cc, d] of [[[-r, -r], [r, -r], [0, 0], 0], [[r, -r], [r, r], [0, 0], 0], [[r, r], [-r, r], [0, 0], 0], [[-r, r], [-r, -r], [0, 0], 0]])
+      pushQuad(X, f(a[0], a[1], z), f(bb[0], bb[1], z), f(cc[0] + 0.01, cc[1], top), f(cc[0], cc[1], top), STR, ROOF);
+    box(f, -0.03, 0.03, -0.03, 0.03, top, top + 0.45, [0.20, 0.20, 0.22]);
+    box(f, -0.15, 0.15, -0.03, 0.03, top + 0.27, top + 0.33, [0.20, 0.20, 0.22]);
+  }); },
+  obelisk(b, c) { return drobna(b, c, (box, f) => {
+    const K = [0.58, 0.57, 0.54], K2 = [0.66, 0.65, 0.62];
+    box(f, -0.8, 0.8, -0.8, 0.8, 0, 0.3, K);
+    box(f, -0.5, 0.5, -0.5, 0.5, 0.3, 1.1, K2);
+    for (let i = 0; i < 8; i++) { const w = 0.32 - i * 0.03; box(f, -w, w, -w, w, 1.1 + i * 0.3, 1.4 + i * 0.3, i % 2 ? K : K2); }
+    box(f, -0.06, 0.06, -0.06, 0.06, 3.5, 3.7, K);
+  }); },
+  zvonicka(b, c) { return drobna(b, c, (box, f, { pushQuad, X }) => {
+    const DREVO = [0.46, 0.33, 0.21], PRKNA = [0.55, 0.40, 0.26], STR = [0.32, 0.30, 0.30], ZVON = [0.72, 0.56, 0.26], ROOF = [0, 1, 1, 0];
+    box(f, -0.9, 0.9, -0.9, 0.9, 0, 0.3, [0.56, 0.54, 0.50]);
+    for (const s of [-0.75, 0.68]) for (const t of [-0.75, 0.68]) box(f, s, s + 0.07, t, t + 0.07, 0.3, 4.2, DREVO);
+    for (const [s0, s1, t0, t1] of [[-0.8, 0.8, -0.8, -0.74], [-0.8, 0.8, 0.74, 0.8], [-0.8, -0.74, -0.8, 0.8], [0.74, 0.8, -0.8, 0.8]])
+      box(f, s0, s1, t0, t1, 0.3, 2.6, PRKNA);                             // obitý spodek
+    box(f, -0.18, 0.18, -0.18, 0.18, 3.0, 3.5, ZVON);                       // zvon
+    box(f, -0.9, 0.9, -0.9, 0.9, 4.2, 4.3, DREVO);
+    const r = 1.05, z = 4.3, top = 5.9;
+    for (const [a, bb] of [[[-r, -r], [r, -r]], [[r, -r], [r, r]], [[r, r], [-r, r]], [[-r, r], [-r, -r]]])
+      pushQuad(X, f(a[0], a[1], z), f(bb[0], bb[1], z), f(0.01, 0, top), f(0, 0, top), STR, ROOF);
+    box(f, -0.03, 0.03, -0.03, 0.03, top, top + 0.5, [0.20, 0.20, 0.22]);
+    box(f, -0.17, 0.17, -0.03, 0.03, top + 0.3, top + 0.36, [0.20, 0.20, 0.22]);
+  }); },
+  kaplicka(b, c) { return drobna(b, c, (box, f, { pushQuad, pushTri, X }) => {
+    const OM = [0.90, 0.88, 0.82], SOKL = [0.60, 0.58, 0.54], STR = [0.58, 0.24, 0.17], DV = [0.36, 0.24, 0.16], ROOF = [0, 1, 1, 0], WALL = [0, 1, 0, 0];
+    box(f, -1.3, 1.3, -1.0, 1.0, 0, 0.3, SOKL);
+    box(f, -1.2, 1.2, -0.9, 0.9, 0.3, 2.6, OM);
+    box(f, -1.21, -1.2, -0.35, 0.35, 0.3, 2.0, DV);                         // dveře v průčelí (-s)
+    const e = 2.6, top = 3.9, o = 0.15;
+    for (const [ta, tb] of [[-0.9 - o, 0], [0.9 + o, 0]]) pushQuad(X, f(-1.2 - o, ta, e - 0.1), f(1.2 + o, ta, e - 0.1), f(1.2 + o, tb, top), f(-1.2 - o, tb, top), STR, ROOF);
+    for (const s of [-1.2, 1.2]) pushTri(X, f(s, -0.9, e), f(s, 0.9, e), f(s, 0, top), OM, WALL);
+    box(f, -1.05, -0.75, -0.15, 0.15, top - 0.2, top + 0.5, OM);           // sanktusník
+    box(f, -0.93, -0.87, -0.03, 0.03, top + 0.5, top + 0.95, [0.20, 0.20, 0.22]);
+  }); },
+  // důlní vozík (huntík) na kousku koleje u bývalé šachty Tereza
+  vozik(b, c) { return drobna(b, c, (box, f) => {
+    const STERK = [0.55, 0.52, 0.47], PRAZEC = [0.36, 0.27, 0.19], KOLEJ = [0.30, 0.28, 0.27], KORBA = [0.44, 0.24, 0.15], RAM = [0.20, 0.20, 0.21];
+    box(f, -2.2, 2.2, -0.7, 0.7, 0, 0.12, STERK);
+    for (let s = -2.0; s <= 2.01; s += 0.5) box(f, s - 0.08, s + 0.08, -0.55, 0.55, 0.12, 0.2, PRAZEC);
+    for (const t of [-0.32, 0.27]) box(f, -2.2, 2.2, t, t + 0.05, 0.2, 0.3, KOLEJ);
+    for (const s of [-0.4, 0.3]) for (const t of [-0.36, 0.26]) box(f, s, s + 0.1, t, t + 0.1, 0.24, 0.5, RAM);   // kola
+    box(f, -0.6, 0.6, -0.36, 0.36, 0.45, 0.55, RAM);                       // rám
+    box(f, -0.65, 0.65, -0.42, 0.42, 0.55, 1.15, KORBA);                   // korba
+    box(f, -0.55, 0.55, -0.32, 0.32, 1.14, 1.16, [0.30, 0.17, 0.11]);      // vnitřek
+    for (const s of [-0.66, 0.62]) box(f, s, s + 0.04, -0.43, 0.43, 0.85, 0.95, RAM);   // obruče
+  }); },
 };
+
+function drobna(b, { X, frameAt, pushBox, pushQuad, pushTri }, kresli) {
+  const x = (b.p[0][0] + b.p[2][0]) / 2, y = (b.p[0][1] + b.p[2][1]) / 2, g = b.g, a = (b.a || 0) * Math.PI / 180;
+  const f0 = frameAt(x, y, 0, a), f = (s, t, z) => f0(s, t, g + z);
+  const box = (ff, s0, s1, t0, t1, z0, z1, col, aw = [0, 1, 1, 0]) => pushBox(X, ff, s0, s1, t0, t1, z0, z1, col, aw);
+  if (b.b < g) box(f, -0.3, 0.3, -0.3, 0.3, b.b - g, 0, [0.55, 0.53, 0.49]);   // základ do svahu
+  kresli(box, f, { X, pushQuad, pushTri });
+  return true;
+}

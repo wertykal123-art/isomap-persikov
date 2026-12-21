@@ -124,5 +124,185 @@
    "h": 4,
    "cls": "chalupa"
   }
+ },
+ {
+  "name": "Kříž",
+  "lat": 49.62521,
+  "lon": 15.83385,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Kříž",
+  "lat": 49.6256,
+  "lon": 15.77804,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Kříž",
+  "lat": 49.63244,
+  "lon": 15.78557,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Kříž",
+  "lat": 49.63218,
+  "lon": 15.78195,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Kříž",
+  "lat": 49.63341,
+  "lon": 15.78176,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Boží muka",
+  "lat": 49.6337,
+  "lon": 15.78167,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "bozi_muka",
+   "h": 4.0,
+   "cls": "boží muka"
+  }
+ },
+ {
+  "name": "Kříž",
+  "lat": 49.6347,
+  "lon": 15.78203,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Kříž",
+  "lat": 49.64467,
+  "lon": 15.78982,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Kříž",
+  "lat": 49.65065,
+  "lon": 15.77589,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Hraběnčin křížek",
+  "lat": 49.66262,
+  "lon": 15.74488,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kriz",
+   "h": 3.1,
+   "cls": "kříž"
+  }
+ },
+ {
+  "name": "Boží muka",
+  "lat": 49.66011,
+  "lon": 15.8185,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "bozi_muka",
+   "h": 4.0,
+   "cls": "boží muka"
+  }
+ },
+ {
+  "name": "Pomník (obelisk)",
+  "lat": 49.65389,
+  "lon": 15.81109,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "obelisk",
+   "h": 3.7,
+   "cls": "pomník"
+  }
+ },
+ {
+  "name": "Vozík ze šachty Tereza",
+  "lat": 49.65456,
+  "lon": 15.82249,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "vozik",
+   "h": 1.2,
+   "cls": "pomník"
+  }
+ },
+ {
+  "name": "Zvonička",
+  "lat": 49.6514,
+  "lon": 15.77552,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "zvonicka",
+   "h": 6.4,
+   "cls": "zvonička"
+  }
+ },
+ {
+  "name": "Kaple sv. Jana Nepomuckého",
+  "lat": 49.64024,
+  "lon": 15.77398,
+  "text": "Drobná stavba z OpenStreetMap, ilustrační model (skutečný vzhled neověřen).",
+  "spec": {
+   "only": 1,
+   "lm": "kaplicka",
+   "h": 4.8,
+   "cls": "kaple"
+  }
  }
 ]
